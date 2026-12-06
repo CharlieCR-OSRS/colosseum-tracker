@@ -1,55 +1,86 @@
 # Colosseum Tracker
 
-A log of your Fortis Colosseum runs in a RuneLite side panel: wave times, hitpoints going into each wave, damage
-taken, deaths (with the last hits taken), death fees, chest contents profit, death rate by wave, chest value, uniques, kill time trends, running profit,
-modifiers, wave skips, profit per hour, supplies used and "What to work on". It only records and shows what has
-already happened; nothing helps during a fight. Everything stays on your computer; nothing is uploaded.
+A RuneLite side panel that keeps a log of your Fortis Colosseum runs: how each wave went, what you took in, what you
+got out, and where your runs tend to end. It also helps you decide what to buy next.
 
-Needs no other plugin: it reads the reward chest, records the waves and counts supplies itself.
+Everything is recorded automatically. The plugin only records and shows what has already happened, and it never
+displays anything during a fight. All data stays on your computer, and nothing is uploaded.
 
-## Develop
-- Java 11. `gradlew build` builds and runs the tests; `gradlew run` starts a development client with the plugin.
-- History is kept in the plugin's own data folder (`runs.json`).
+It needs no other plugin: it reads the reward chest, records the waves and counts your supplies itself.
 
-Waves are only recorded inside the Colosseum arena (Fight Caves and the Inferno word their waves the same way).
+## Getting started
 
-## Gear, spawns and replays
-The Gear tab shows value, an estimated death fee and bank cash (read when you open the bank) for what you carry or for
-any setup you saved. Each saved setup has an upgrade ladder you build yourself: net cost after selling what is replaced,
-whether your cash covers it, and the death fee afterwards. Everything is priced at current prices. It also suggests upgrades ranked by damage per second (best value or biggest gain) for the waves and for Sol, from
-the items in the setup, your levels and current prices; weapons the damage model does not know are not scored. It shows fees
-paid by armour set and results before and after gear changes and notes. The Spawns tab shows results by wave make-up and attacks prayed correctly. The wave you die on can be
-replayed afterwards (recordings are saved in the plugin's folder, up to the size set under "Recordings limit", oldest removed first).
+1. Wear your Colosseum gear.
+2. Open your bank once, so the plugin can read your cash.
+3. Do a run.
 
-## Hands off
-A checklist guides a new player until gear, bank and a first run have been seen. What you take into wave 1 is kept as the setup "My Colosseum gear"; the main tab shows your goal or
-the best value upgrade for it, and ladder steps disappear once you own the item. Gear changes are noted once they have
-lasted two runs.
+The main tab shows a short checklist until all three are done. From then on, everything is kept for you.
 
-## Line of sight and pillar stacks
-In a finished run, click a wave row with an orange number to open its start, or any moment of the death replay, in the line of sight
-tool at los.colosim.com (your browser; only tile positions are in the link). The Spawns tab draws pillar stacks.
+## What it shows
 
-## Recordings
-Every wave is recorded tick by tick (the setting "Record every wave"): positions, hitpoints, prayers, your attacks, enemy
-attacks, damage taken, kills and Sol's pools, lasers, dust and grapples. A finished wave can be replayed with a timeline,
-and Trends lists your best time for each wave. The list of your attacks is Blert's (see THIRD_PARTY.md).
+| Tab | What you get |
+|---|---|
+| **Runs** | Totals (runs, deaths, Sol kills, chest value, fees, profit), a list of your recent runs, and a detail view for each: per-wave time, hitpoints going in, damage taken, modifiers picked, chest, supplies used and the last hits before a death. |
+| **Deaths** | Death rate by wave, how far into the wave you died, who probably dealt the final hit, damage taken off prayer, and the modifiers that wave deaths cluster around. A "Work on" list points at your weakest spots once there is enough data to say. |
+| **Loot** | Profit and loss (chests against death fees and supplies) for today, the last 7 days or everything, running profit, uniques with the date they first dropped, and chests by the number of waves cleared. |
+| **Trends** | Sol kill times with a rolling median, your first kills against your latest by wave, a table of the last days you played (kills, deaths, profit) and your fastest clear of each wave. |
+| **Gear** | Value, estimated death fee and bank cash for what you carry or any setup you save, plus damage upgrade ideas and a ladder you build yourself. See below. |
+| **Spawns** | Results by wave make-up (double manticores, javelins, shockwaves, shamans), how many attacks you prayed correctly, and a reference of pillar stacks. |
 
-## Death review
-Each of the last hits is matched with enemy attacks made just before it and labelled "likely X", "X or Y?" or
-"unknown". The game does not say who hit you, so these are estimates. Nothing about enemies is shown during a fight.
+### Gear and upgrades
+- **Death fee:** your most valuable items are kept (the top three, or four with Protect Item) along with every
+  ornamented "(or)" item. Kept items are listed first. The fee for the rest is estimated from item value and capped.
+  The game charges a little more for untradeable items than the plugin counts, so treat the figure as an estimate.
+- **Upgrade ideas:** for the waves and for Sol, the plugin ranks items from a built-in list by damage per second,
+  either by best value or by biggest gain. It uses your worn and carried gear, your levels and live prices, and it
+  skips anything your levels cannot wear. A step marked "+ 2 more" is bought together, such as a crossbow and its bolts.
+  Hover a step for the full list.
+- **Your ladder:** save setups and add upgrades you are saving for. Each step shows its net cost after selling the item
+  it replaces, whether your cash covers it, and the death fee afterwards.
+- **Automatic setup:** what you take into wave 1 is kept as "My Colosseum gear". Ladder steps disappear once you own the item.
 
-## Supplies
-What is used from five minutes before wave 1 until the run ends: potions (by dose), food, ammo, runes and teleports, at
-live prices. Changes while a bank or shop is open, and after a death, are ignored. Charges are worked out from your own
-attacks: scythe of vitur, Tumeken's shadow, venator bow, eye of Ayak, amulet of blood fury, and toxic blowpipe scales
-and darts (an average). Not seen: other charged items. Potions and food count only after a Drink or Eat click, one dose
-at a time; dropped ammo or runes still count.
+### Recordings and replays
+Every wave is recorded tick by tick: positions, hitpoints, prayers, your attacks, enemy attacks, damage taken, kills,
+and Sol's pools, lasers, dust and grapples. Afterwards a wave can be replayed with a timeline. In the run detail, click
+a wave with an orange number to replay it. The replay can also open its moment in the line-of-sight tool at
+los.colosim.com in your browser; only tile positions are in the link, and nothing is sent until you click.
 
-## Money and accounts
-The Loot tab totals chests, death fees and supplies for today, the last 7 days or everything. A death fee is estimated
-until the game says what was paid (from the bank or Death's Coffer). Each account sees only its own runs.
+Recordings take about 50 KB a run and are kept within a size limit you set (500 MB by default). The oldest are removed
+first, and your run list is never touched.
 
-## Before publishing
-Add a BSD 2-Clause LICENSE, ask on the RuneLite Discord whether a Colosseum log is acceptable
-("new high-end PvM boss plugins" are not currently considered), then submit per the plugin-hub README.
+### Supplies
+Supplies are counted from five minutes before wave 1 until the run ends: potions by dose, food, ammo, runes and
+teleports, at live prices. Potions and food count after a Drink or Eat click. Changes while a bank or shop is open, and
+after a death, are ignored. Charges are worked out from your own attacks for the scythe of vitur, Tumeken's shadow,
+venator bow, eye of Ayak, amulet of blood fury and toxic blowpipe.
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| Runs listed | How many recent runs the Runs tab lists |
+| Value quivers as splinters | Counts each Dizana's quiver from a chest as the 4,000 sunfire splinters it can be traded for |
+| Keep my gear setup | Saves what you take into wave 1 as a setup |
+| Next upgrade on the main tab | Shows your goal, or the best-value upgrade, with how close your cash is |
+| Fees with Protect Item | Works out death fees as if you use Protect Item |
+| Spawns tab | Shows the Spawns tab |
+| Record every wave | Records waves tick by tick so they can be replayed |
+| Recordings limit (MB) | The most disk space recordings may take |
+| Attacker names | After a death, shows which enemy probably dealt each of the last hits |
+
+## Good to know
+- The death review matches each of the last hits with enemy attacks made just before it, and labels it "likely X",
+  "X or Y?" or "unknown". The game does not say who hit you, so these are estimates.
+- Upgrade ideas rank damage only, not defence or healing, and they do not check quest or Agility requirements. Special
+  bolt effects are not counted, and weapons the damage model does not know are not scored.
+- A death fee is estimated until the game reports what was paid, from the bank or Death's Coffer.
+- Each account sees only its own runs.
+- Waves are only recorded inside the Colosseum arena.
+
+## Building
+Java 11. `./gradlew build` builds the plugin and runs the tests, and `./gradlew run` starts a development client with it.
+Your history is kept in the plugin's own data folder.
+
+## Credits and license
+The list of player attack animations comes from the Blert plugin (MIT); see [THIRD_PARTY.md](THIRD_PARTY.md).
+Released under the BSD 2-Clause license; see [LICENSE](LICENSE).
