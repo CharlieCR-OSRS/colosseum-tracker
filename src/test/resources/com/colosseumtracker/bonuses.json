@@ -1,0 +1,342 @@
+{
+"Masori mask": {
+"slot": 0,
+"amagic": -1,
+"arange": 12,
+"dstab": 3,
+"dslash": 4,
+"dcrush": 3,
+"dmagic": 6,
+"drange": 4,
+"rstr": 2
+},
+"Blessed Dizana's quiver": {
+"slot": 1,
+"arange": 18,
+"rstr": 3
+},
+"Necklace of anguish": {
+"slot": 2,
+"arange": 15,
+"rstr": 5,
+"prayer": 2
+},
+"Twisted bow": {
+"slot": 3,
+"is2h": true,
+"arange": 70,
+"rstr": 20,
+"aspeed": 6
+},
+"Masori body": {
+"slot": 4,
+"amagic": -4,
+"arange": 43,
+"dstab": 37,
+"dslash": 35,
+"dcrush": 38,
+"dmagic": 25,
+"drange": 33,
+"rstr": 4
+},
+"Masori chaps": {
+"slot": 7,
+"amagic": -2,
+"arange": 27,
+"dstab": 26,
+"dslash": 24,
+"dcrush": 29,
+"dmagic": 19,
+"drange": 22,
+"rstr": 2
+},
+"Barrows gloves": {
+"slot": 9,
+"astab": 12,
+"aslash": 12,
+"acrush": 12,
+"amagic": 6,
+"arange": 12,
+"dstab": 12,
+"dslash": 12,
+"dcrush": 12,
+"dmagic": 6,
+"drange": 12,
+"str": 12
+},
+"Avernic treads (max)": {
+"slot": 10,
+"astab": 5,
+"aslash": 5,
+"acrush": 5,
+"amagic": 11,
+"arange": 15,
+"dstab": 21,
+"dslash": 25,
+"dcrush": 25,
+"dmagic": 10,
+"drange": 10,
+"str": 6,
+"rstr": 3,
+"mdmg": 2.0
+},
+"Lightbearer": {
+"slot": 12
+},
+"Rada's blessing 3": {
+"slot": 13,
+"prayer": 1
+},
+"Seeking dragon arrow": {
+"slot": 13,
+"arange": 20,
+"rstr": 60
+},
+"Oathplate helm": {
+"slot": 0,
+"aslash": 10,
+"amagic": -2,
+"arange": -7,
+"dstab": 50,
+"dslash": 72,
+"dcrush": 45,
+"drange": 50,
+"str": 6
+},
+"Fire cape": {
+"slot": 1,
+"astab": 1,
+"aslash": 1,
+"acrush": 1,
+"amagic": 1,
+"arange": 1,
+"dstab": 11,
+"dslash": 11,
+"dcrush": 11,
+"dmagic": 11,
+"drange": 11,
+"str": 4,
+"prayer": 2
+},
+"Amulet of rancour": {
+"slot": 2,
+"astab": 25,
+"aslash": 25,
+"acrush": 25,
+"amagic": -6,
+"arange": -8,
+"str": 12,
+"prayer": 2
+},
+"Soulreaper axe": {
+"slot": 3,
+"is2h": true,
+"astab": 28,
+"aslash": 134,
+"acrush": 66,
+"str": 125,
+"aspeed": 5
+},
+"Oathplate chest": {
+"slot": 4,
+"aslash": 16,
+"amagic": -16,
+"arange": -18,
+"dstab": 105,
+"dslash": 128,
+"dcrush": 100,
+"dmagic": -5,
+"drange": 112,
+"str": 4
+},
+"Oathplate legs": {
+"slot": 7,
+"aslash": 12,
+"amagic": -12,
+"arange": -14,
+"dstab": 75,
+"dslash": 100,
+"dcrush": 73,
+"dmagic": -3,
+"drange": 81,
+"str": 2
+},
+"Ferocious gloves": {
+"slot": 9,
+"astab": 16,
+"aslash": 16,
+"acrush": 16,
+"amagic": -16,
+"arange": -16,
+"str": 14
+},
+"Bow of faerdhinen": {
+"slot": 3,
+"is2h": true,
+"arange": 128,
+"rstr": 106,
+"aspeed": 5
+},
+"Crystal helm": {
+"slot": 0,
+"amagic": -10,
+"arange": 9,
+"dstab": 12,
+"dslash": 8,
+"dcrush": 14,
+"dmagic": 10,
+"drange": 18,
+"prayer": 2
+},
+"Crystal body": {
+"slot": 4,
+"amagic": -18,
+"arange": 31,
+"dstab": 46,
+"dslash": 38,
+"dcrush": 48,
+"dmagic": 44,
+"drange": 68,
+"prayer": 3
+},
+"Crystal legs": {
+"slot": 7,
+"amagic": -12,
+"arange": 18,
+"dstab": 26,
+"dslash": 21,
+"dcrush": 30,
+"dmagic": 34,
+"drange": 38,
+"prayer": 2
+},
+"Armadyl helmet": {
+"slot": 0,
+"astab": -5,
+"aslash": -5,
+"acrush": -5,
+"amagic": -5,
+"arange": 10,
+"dstab": 6,
+"dslash": 8,
+"dcrush": 10,
+"dmagic": 10,
+"drange": 8,
+"prayer": 1
+},
+"Armadyl chestplate": {
+"slot": 4,
+"astab": -7,
+"aslash": -7,
+"acrush": -7,
+"amagic": -15,
+"arange": 33,
+"dstab": 56,
+"dslash": 48,
+"dcrush": 61,
+"dmagic": 70,
+"drange": 57,
+"prayer": 1
+},
+"Armadyl chainskirt": {
+"slot": 7,
+"astab": -6,
+"aslash": -6,
+"acrush": -6,
+"amagic": -10,
+"arange": 20,
+"dstab": 32,
+"dslash": 26,
+"dcrush": 34,
+"dmagic": 40,
+"drange": 33,
+"prayer": 1
+},
+"Zaryte vambraces": {
+"slot": 9,
+"astab": -8,
+"aslash": -8,
+"acrush": -8,
+"arange": 18,
+"dstab": 8,
+"dslash": 8,
+"dcrush": 8,
+"dmagic": 5,
+"drange": 8,
+"rstr": 2,
+"prayer": 1
+},
+"Venator ring": {
+"slot": 12,
+"arange": 10,
+"rstr": 2
+},
+"Pegasian boots": {
+"slot": 10,
+"amagic": -12,
+"arange": 12,
+"dstab": 5,
+"dslash": 5,
+"dcrush": 5,
+"dmagic": 5,
+"drange": 5,
+"rstr": 1
+},
+"Dragon arrow": {
+"slot": 13,
+"rstr": 60
+},
+"Abyssal whip": {
+"slot": 3,
+"aslash": 82,
+"str": 82,
+"aspeed": 4
+},
+"Scythe of vitur": {
+"slot": 3,
+"is2h": true,
+"astab": 70,
+"aslash": 125,
+"acrush": 30,
+"amagic": -6,
+"dstab": -2,
+"dslash": 8,
+"dcrush": 10,
+"str": 75,
+"aspeed": 5
+},
+"Torva full helm": {
+"slot": 0,
+"amagic": -5,
+"arange": -5,
+"dstab": 59,
+"dslash": 60,
+"dcrush": 62,
+"dmagic": -2,
+"drange": 57,
+"str": 8,
+"prayer": 1
+},
+"Ultor ring": {
+"slot": 12,
+"str": 12
+},
+"Necklace of rupture": {
+"slot": 2,
+"arange": 20,
+"rstr": 8,
+"prayer": 3
+},
+"Masori body (f)": {
+"slot": 4,
+"amagic": -4,
+"arange": 43,
+"dstab": 59,
+"dslash": 52,
+"dcrush": 64,
+"dmagic": 74,
+"drange": 60,
+"rstr": 4,
+"prayer": 1
+}
+}
