@@ -83,7 +83,7 @@ public class Dps
 
 	public static boolean ranged(Piece weapon)
 	{
-		return weapon != null && named(weapon, RANGED_WEAPONS);
+		return weapon != null && named(weapon, RANGED_WEAPONS) && !named(weapon, "ascension");
 	}
 
 	public static boolean melee(Piece weapon)
@@ -108,6 +108,14 @@ public class Dps
 		if (named(weapon, "sunlight crossbow"))
 		{
 			return shot.contains("antler bolt");
+		}
+		if (named(weapon, "karil's crossbow"))
+		{
+			return shot.contains("bolt rack");
+		}
+		if (named(weapon, "dorgeshuun crossbow"))
+		{
+			return shot.contains("bone bolt");
 		}
 		return named(weapon, "crossbow") ? shot.contains("bolt") : shot.contains("arrow");
 	}
@@ -159,6 +167,10 @@ public class Dps
 		int strength = 0;
 		for (Piece piece : gear.values())
 		{
+			if (piece.getSlot() == Slot.AMMO || piece.getSlot() == Slot.SHIELD && weapon.isTwoHanded())
+			{
+				continue; // javelins and darts are not fired from a bow, and a two-handed weapon leaves no hand for a shield
+			}
 			if (piece.getSlot() != Slot.ARROWS || !crystal)
 			{
 				range += piece.getRange();
@@ -236,7 +248,8 @@ public class Dps
 		int strength = 0;
 		for (Piece piece : gear.values())
 		{
-			if (piece.getSlot() != Slot.ARROWS)
+			if (piece.getSlot() != Slot.ARROWS && piece.getSlot() != Slot.AMMO
+				&& !(piece.getSlot() == Slot.SHIELD && weapon.isTwoHanded()))
 			{
 				stab += piece.getStab();
 				slash += piece.getSlash();

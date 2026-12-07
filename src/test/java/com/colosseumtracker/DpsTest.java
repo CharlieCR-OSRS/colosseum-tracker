@@ -156,4 +156,37 @@ public class DpsTest
 		assertTrue(Advisor.allowed("Dragon crossbow", new Dps.Levels(1, 1, 64, 1)));
 		assertTrue(Advisor.allowed("Item nobody listed", new Dps.Levels(1, 1, 1, 1)));
 	}
+
+	@Test
+	public void someCrossbowsOnlyTakeTheirOwnAmmunition()
+	{
+		Dps.Piece karils = new Dps.Piece("Karil's crossbow", Dps.Slot.WEAPON, 0, 0, 0, 84, 0, 0, 4, true);
+		Dps.Piece dorgeshuun = new Dps.Piece("Dorgeshuun crossbow", Dps.Slot.WEAPON, 0, 0, 0, 42, 0, 0, 5, false);
+		Dps.Piece bolts = new Dps.Piece("Runite bolts", Dps.Slot.ARROWS, 0, 0, 0, 0, 0, 115, 0, false);
+		Dps.Piece rack = new Dps.Piece("Bolt rack", Dps.Slot.ARROWS, 0, 0, 0, 0, 0, 55, 0, false);
+		Dps.Piece bone = new Dps.Piece("Bone bolts", Dps.Slot.ARROWS, 0, 0, 0, 0, 0, 49, 0, false);
+		assertFalse(Dps.fires(karils, bolts));
+		assertTrue(Dps.fires(karils, rack));
+		assertFalse(Dps.fires(dorgeshuun, bolts));
+		assertTrue(Dps.fires(dorgeshuun, bone));
+	}
+
+	@Test
+	public void aShieldAddsNothingToATwoHandedWeaponAndJavelinsAreNotAmmunition()
+	{
+		Dps.Piece bow = new Dps.Piece("Twisted bow", Dps.Slot.WEAPON, 0, 0, 0, 70, 0, 20, 6, true);
+		Dps.Piece arrows = new Dps.Piece("Dragon arrow", Dps.Slot.ARROWS, 0, 0, 0, 0, 0, 60, 0, false);
+		Dps.Piece ward = new Dps.Piece("Twisted buckler", Dps.Slot.SHIELD, 0, 0, 0, 18, 0, 10, 0, false);
+		Dps.Piece javelin = new Dps.Piece("Dragon javelin", Dps.Slot.AMMO, 0, 0, 0, 0, 0, 150, 0, false);
+		double plain = Dps.waves(Map.of(Dps.Slot.WEAPON, bow, Dps.Slot.ARROWS, arrows), MAXED);
+		assertEquals(plain, Dps.waves(Map.of(Dps.Slot.WEAPON, bow, Dps.Slot.ARROWS, arrows, Dps.Slot.SHIELD, ward), MAXED), 0);
+		assertEquals(plain, Dps.waves(Map.of(Dps.Slot.WEAPON, bow, Dps.Slot.ARROWS, arrows, Dps.Slot.AMMO, javelin), MAXED), 0);
+	}
+
+	@Test
+	public void weaponsWhoseMechanicsAreNotModelledAreNotScored()
+	{
+		Dps.Piece ascension = new Dps.Piece("Ascension crossbows", Dps.Slot.WEAPON, 0, 0, 0, 34, 0, 0, 3, true);
+		assertFalse(Dps.ranged(ascension));
+	}
 }

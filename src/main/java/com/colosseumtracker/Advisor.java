@@ -129,6 +129,15 @@ public class Advisor
 			need(piece, 0, 0, 80, 30);
 			need(piece + " (f)", 0, 0, 80, 80);
 		}
+		need("Hunters' crossbow", 0, 0, 50, 0);
+		need("Magic shortbow", 0, 0, 50, 0);
+		need("Dragonfire ward", 0, 0, 70, 75);
+		need("Twisted buckler", 0, 0, 75, 75);
+		need("Dragonfire shield", 0, 0, 0, 75);
+		need("Rondache", 0, 0, 0, 80);
+		need("Toktz-ket-xil", 0, 5, 0, 60);
+		need("Granite gloves", 0, 0, 0, 50);
+		need("Dragonstone gauntlets", 0, 0, 0, 40);
 		need("Ranger boots", 0, 0, 40, 0);
 		need("Pegasian boots", 0, 0, 75, 0);
 		need("Ava's assembler", 0, 0, 70, 0);
@@ -163,6 +172,7 @@ public class Advisor
 
 	private static final String[][] WAVE_BUYS = {
 		{"Twisted bow", "Dragon arrow"}, {"Twisted bow", "Dragon arrow", "Masori mask", "Masori body", "Masori chaps"},
+		{"Hunters' crossbow", "Runite bolts"}, {"Magic shortbow", "Dragon arrow"}, {"Dragonfire ward"}, {"Twisted buckler"},
 		{"Rune crossbow", "Runite bolts"}, {"Dragon crossbow", "Dragon bolts"}, {"Armadyl crossbow", "Dragon bolts"},
 		{"Zaryte crossbow", "Dragon bolts"}, {"Karil's coif"}, {"Karil's leathertop"}, {"Karil's leatherskirt"},
 		{"Ranger boots"}, {"Archers ring"}, {"Archers ring (i)"}, {"Ava's assembler"},
@@ -174,7 +184,8 @@ public class Advisor
 	};
 	private static final String[][] SOL_BUYS = {
 		{"Dragon scimitar"}, {"Dragon sword"}, {"Inquisitor's mace"}, {"Fighter torso"}, {"Dragon defender"},
-		{"Dragon boots"}, {"Berserker ring"}, {"Berserker ring (i)"}, {"Abyssal whip"}, {"Zamorakian hasta"}, {"Abyssal bludgeon"}, {"Ghrazi rapier"}, {"Blade of saeldor"},
+		{"Dragon boots"}, {"Brimstone ring"}, {"Rondache"}, {"Dragonfire shield"}, {"Toktz-ket-xil"}, {"Granite gloves"},
+		{"Dragonstone gauntlets"}, {"Berserker ring"}, {"Berserker ring (i)"}, {"Abyssal whip"}, {"Zamorakian hasta"}, {"Abyssal bludgeon"}, {"Ghrazi rapier"}, {"Blade of saeldor"},
 		{"Osmumten's fang"}, {"Noxious halberd"}, {"Soulreaper axe"}, {"Scythe of vitur"}, {"Oathplate helm"},
 		{"Oathplate chest"}, {"Oathplate legs"}, {"Bandos chestplate"}, {"Bandos tassets"}, {"Torva full helm"},
 		{"Torva platebody"}, {"Torva platelegs"}, {"Amulet of fury"}, {"Amulet of torture"}, {"Amulet of rancour"},
