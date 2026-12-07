@@ -88,11 +88,14 @@ public class Advisor
 		NOTES.put("Blade of saeldor", "needs crystal shards to run");
 		NOTES.put("Scythe of vitur", "costs blood runes and vials to run");
 		NOTES.put("Soulreaper axe", "figured at 5 stacks, which cost hitpoints");
+		NOTES.put("Archers ring (i)", "priced as the plain ring; imbue it yourself and it cannot be sold");
+		NOTES.put("Berserker ring (i)", "priced as the plain ring; imbue it yourself and it cannot be sold");
 		NOTES.put("Ferocious gloves", "needs 72 Crafting to make");
 	}
 
 	/** Made into something that cannot be sold on, whatever the price data says. */
 	private static final Set<String> UNSELLABLE = new HashSet<>(Arrays.asList("crystal helm", "crystal body", "crystal legs",
+		"archers ring (i)", "berserker ring (i)",
 		"ferocious gloves"));
 
 	private static void bought(String item, String as, int count)

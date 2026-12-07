@@ -104,6 +104,11 @@ public class ColosseumTrackerPlugin extends Plugin
 		"Avernic treads (max)", ItemID.AVERNIC_TREADS_MAX,
 		"Rada's blessing 3", ItemID.ZEAH_BLESSING_HARD));
 
+	/** Imbued rings are not sold on the Grand Exchange, so their ids are listed here and their price is the plain ring's. */
+	private static final Map<String, Integer> IMBUED = anyCase(Map.of(
+		"Archers ring (i)", ItemID.NZONE_RANGER_RING,
+		"Berserker ring (i)", ItemID.NZONE_BERZERKER_RING));
+
 	/** Untradeable things that turn up in chests and gear, which the price list therefore does not name. */
 	private static final Map<String, Integer> UNSOLD = anyCase(Map.ofEntries(
 		Map.entry("Dizana's quiver (uncharged)", ItemID.DIZANAS_QUIVER_UNCHARGED),
@@ -417,7 +422,7 @@ public class ColosseumTrackerPlugin extends Plugin
 			{
 				int id = known > 0 ? known : idOf(name);
 				found.put(name.toLowerCase(Locale.ENGLISH),
-					new Setups.Quote(id, id > 0 ? itemManager.getItemPrice(id) : 0));
+					new Setups.Quote(id, priceOf(name, id)));
 				Dps.Piece piece = id > 0 ? bonuses(name, id) : null;
 				if (piece != null)
 				{
@@ -481,9 +486,21 @@ public class ColosseumTrackerPlugin extends Plugin
 	}
 
 	/** The id for an item's name: assembled items from the table, otherwise the price list; 0 if neither has it. */
+	/** An item's price; an imbued "(i)" item that cannot be sold is valued at the plain item, assuming it is imbued. */
+	private long priceOf(String name, int id)
+	{
+		long price = id > 0 ? itemManager.getItemPrice(id) : 0;
+		if (price <= 0 && name.toLowerCase(Locale.ENGLISH).endsWith(" (i)"))
+		{
+			int plain = idOf(name.substring(0, name.length() - " (i)".length()));
+			price = plain > 0 ? itemManager.getItemPrice(plain) : 0;
+		}
+		return price;
+	}
+
 	private int idOf(String name)
 	{
-		for (Map<String, Integer> table : Arrays.asList(ASSEMBLED, WORN_AS, UNSOLD, seen))
+		for (Map<String, Integer> table : Arrays.asList(ASSEMBLED, WORN_AS, IMBUED, UNSOLD, seen))
 		{
 			Integer found = table.get(name);
 			if (found != null)
