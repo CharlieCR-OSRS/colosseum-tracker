@@ -1,8 +1,10 @@
 package com.colosseumtracker;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -163,5 +165,34 @@ public class FeatureTest
 		long before = done.get(0).getDeathFee();
 		tracker.chat("Payment has been taken from your bank: 123,000 x Coins", 4000, 4, 99);
 		assertEquals(before, done.get(0).getDeathFee());
+	}
+
+	@Test
+	public void anImbuedRingCountsAsOwningThePlainOne()
+	{
+		Setups.Setup setup = new Setups.Setup();
+		setup.setName("Mine");
+		Setups.Upgrade plain = new Setups.Upgrade();
+		plain.setItem("Berserker ring");
+		Setups.Upgrade imbued = new Setups.Upgrade();
+		imbued.setItem("Archers ring (i)");
+		setup.getUpgrades().add(plain);
+		setup.getUpgrades().add(imbued);
+		Run.GearItem ring = new Run.GearItem("Berserker ring (i)", 1, 0);
+		Run.GearItem archers = new Run.GearItem("Archers ring", 1, 0);
+		assertTrue(Setups.tickOff(setup, Arrays.asList(ring, archers)));
+		assertEquals(1, setup.getUpgrades().size()); // the imbued ring ticks off the plain upgrade only
+		assertEquals("Archers ring (i)", setup.getUpgrades().get(0).getItem());
+	}
+
+	@Test
+	public void betterVersionsCountButPlainOnesDoNot()
+	{
+		assertTrue(Advisor.counts("Berserker ring (i)", "Berserker ring"));
+		assertTrue(Advisor.counts("Masori mask (f)", "Masori mask"));
+		assertTrue(Advisor.counts("Bow of Faerdhinen (c)", "Bow of faerdhinen"));
+		assertTrue(Advisor.counts("Necklace of anguish (or)", "Necklace of anguish"));
+		assertFalse(Advisor.counts("Masori mask", "Masori mask (f)"));
+		assertFalse(Advisor.counts("Archers ring", "Archers ring (i)"));
 	}
 }

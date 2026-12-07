@@ -43,7 +43,15 @@ class HomeCards
 			return;
 		}
 		Setups.Setup mine = model.setups.stream().filter(s -> s.getName().equals(Setups.AUTO)).findFirst().orElse(null);
-		List<Run.GearItem> gear = mine != null ? mine.getItems() : model.state.getGear();
+		List<Run.GearItem> gear = new java.util.ArrayList<>(mine != null ? mine.getItems() : model.state.getGear());
+		// the saved setup is what you took into your last run, so anything bought since still counts
+		for (Run.GearItem carried : model.state.getGear())
+		{
+			if (gear.stream().noneMatch(each -> each.getName().equalsIgnoreCase(carried.getName())))
+			{
+				gear.add(carried);
+			}
+		}
 		if (gear.isEmpty())
 		{
 			return;

@@ -82,7 +82,7 @@ public class Setups
 		{
 			Upgrade upgrade = it.next();
 			Run.GearItem bought = carried.stream()
-				.filter(item -> plain(item.getName()).equals(plain(upgrade.getItem())))
+				.filter(item -> Advisor.counts(item.getName(), upgrade.getItem()))
 				.findFirst()
 				.orElse(null);
 			if (bought == null)

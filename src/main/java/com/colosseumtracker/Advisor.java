@@ -162,7 +162,7 @@ public class Advisor
 		{"Twisted bow", "Dragon arrow"}, {"Twisted bow", "Dragon arrow", "Masori mask", "Masori body", "Masori chaps"},
 		{"Rune crossbow", "Runite bolts"}, {"Dragon crossbow", "Dragon bolts"}, {"Armadyl crossbow", "Dragon bolts"},
 		{"Zaryte crossbow", "Dragon bolts"}, {"Karil's coif"}, {"Karil's leathertop"}, {"Karil's leatherskirt"},
-		{"Ranger boots"}, {"Archers ring"}, {"Ava's assembler"},
+		{"Ranger boots"}, {"Archers ring"}, {"Archers ring (i)"}, {"Ava's assembler"},
 		{"Bow of faerdhinen"}, {"Crystal helm"}, {"Crystal body"}, {"Crystal legs"},
 		{"Crystal helm", "Crystal body", "Crystal legs"}, {"Bow of faerdhinen", "Crystal helm", "Crystal body", "Crystal legs"},
 		{"Armadyl helmet"}, {"Armadyl chestplate"}, {"Armadyl chainskirt"}, {"Masori mask"}, {"Masori body"},
@@ -171,7 +171,7 @@ public class Advisor
 	};
 	private static final String[][] SOL_BUYS = {
 		{"Dragon scimitar"}, {"Dragon sword"}, {"Inquisitor's mace"}, {"Fighter torso"}, {"Dragon defender"},
-		{"Dragon boots"}, {"Berserker ring"}, {"Abyssal whip"}, {"Zamorakian hasta"}, {"Abyssal bludgeon"}, {"Ghrazi rapier"}, {"Blade of saeldor"},
+		{"Dragon boots"}, {"Berserker ring"}, {"Berserker ring (i)"}, {"Abyssal whip"}, {"Zamorakian hasta"}, {"Abyssal bludgeon"}, {"Ghrazi rapier"}, {"Blade of saeldor"},
 		{"Osmumten's fang"}, {"Noxious halberd"}, {"Soulreaper axe"}, {"Scythe of vitur"}, {"Oathplate helm"},
 		{"Oathplate chest"}, {"Oathplate legs"}, {"Bandos chestplate"}, {"Bandos tassets"}, {"Torva full helm"},
 		{"Torva platebody"}, {"Torva platelegs"}, {"Amulet of fury"}, {"Amulet of torture"}, {"Amulet of rancour"},
@@ -226,7 +226,7 @@ public class Advisor
 		double start = score(loadout, track, levels);
 		double now = start;
 		Set<String> owned = new HashSet<>();
-		gear.forEach(g -> owned.add(plain(g.getName())));
+		gear.forEach(g -> own(owned, g.getName()));
 		List<Run.GearItem> carried = new ArrayList<>(Setups.priced(gear, catalog));
 		Map<Dps.Slot, Dps.Piece> current = Dps.copy(loadout);
 		List<Suggestion> steps = new ArrayList<>();
@@ -277,14 +277,14 @@ public class Advisor
 			for (String sold : chosen.replaced)
 			{
 				carried.removeIf(item -> item.getName().equalsIgnoreCase(sold) && !shared.contains(sold.toLowerCase()));
-				owned.remove(plain(sold));
+				disown(owned, sold);
 			}
 			List<String> notes = new ArrayList<>();
 			for (String item : chosen.bought)
 			{
 				Run.GearItem added = new Run.GearItem(item, 1, price(item, catalog));
 				carried.add(added);
-				owned.add(plain(item));
+				own(owned, item);
 				String note = NOTES.get(item);
 				if (note != null && !notes.contains(note))
 				{
@@ -396,6 +396,41 @@ public class Advisor
 		trial.cost = cost;
 		trial.dps = dps;
 		return trial;
+	}
+
+	/** Suffixes of versions that are strictly better than the plain item: imbued, fortified, recoloured, stalwart. */
+	private static final String[] VERSIONS = {" (i)", " (f)", " (c)", " (s)"};
+
+	/** The plain item behind a better version ("berserker ring (i)" gives "berserker ring"), or the name itself. */
+	private static String base(String plain)
+	{
+		for (String suffix : VERSIONS)
+		{
+			if (plain.endsWith(suffix))
+			{
+				return plain.substring(0, plain.length() - suffix.length());
+			}
+		}
+		return plain;
+	}
+
+	/** Owning a better version counts as owning the plain item, but not the other way round. */
+	private static void own(Set<String> owned, String name)
+	{
+		owned.add(plain(name));
+		owned.add(base(plain(name)));
+	}
+
+	private static void disown(Set<String> owned, String name)
+	{
+		owned.remove(plain(name));
+		owned.remove(base(plain(name)));
+	}
+
+	/** Whether having this item means you already have what was wanted. */
+	public static boolean counts(String have, String wanted)
+	{
+		return plain(have).equals(plain(wanted)) || base(plain(have)).equals(plain(wanted));
 	}
 
 	private static String plain(String name)
