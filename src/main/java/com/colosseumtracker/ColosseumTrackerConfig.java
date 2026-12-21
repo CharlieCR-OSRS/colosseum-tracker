@@ -108,4 +108,15 @@ public interface ColosseumTrackerConfig extends Config
 	{
 		return true;
 	}
+
+	@ConfigItem(
+		keyName = "chatSummary",
+		name = "Chat line after a run",
+		description = "Show one line in the chat box when a run ends: how it ended, the time, the profit and any new records",
+		position = 9
+	)
+	default boolean chatSummary()
+	{
+		return true;
+	}
 }

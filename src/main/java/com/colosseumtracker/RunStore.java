@@ -288,11 +288,45 @@ class RunStore
 		}
 	}
 
+	/** Before the first save of each day, copies the history as it stood, and keeps the last few copies. */
+	private void backUp()
+	{
+		Filepath current = folder.joinSegment(FILE);
+		if (!current.exists())
+		{
+			return;
+		}
+		try
+		{
+			Filepath into = folder.joinSegment("backups");
+			Filepath today = into.joinSegment(Backups.nameFor(java.time.LocalDate.now()));
+			if (!today.exists())
+			{
+				into.createDirectories();
+				current.copyTo(today);
+			}
+			List<String> names = new ArrayList<>();
+			try (java.util.stream.Stream<Filepath> found = into.walk(1))
+			{
+				found.filter(Filepath::isFile).forEach(each -> names.add(each.getFileName()));
+			}
+			for (String old : Backups.stale(names))
+			{
+				into.joinSegment(old).deleteIfExists();
+			}
+		}
+		catch (IOException | RuntimeException ex)
+		{
+			log.warn("Could not back up the run history", ex);
+		}
+	}
+
 	synchronized boolean save(List<Run> runs)
 	{
 		try
 		{
 			folder.createDirectories();
+			backUp();
 			// write beside the file and move over it, so a crash cannot leave half a history
 			Filepath next = folder.joinSegment(FILE + ".new");
 			try (Writer writer = next.openWriter())

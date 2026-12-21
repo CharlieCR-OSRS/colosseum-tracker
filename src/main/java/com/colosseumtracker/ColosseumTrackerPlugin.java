@@ -4,6 +4,7 @@ import com.colosseumtracker.ui.GearActions;
 import com.colosseumtracker.ui.TrackerPanel;
 import com.google.gson.Gson;
 import com.google.inject.Provides;
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.time.ZoneId;
@@ -30,6 +31,7 @@ import net.runelite.api.Player;
 import net.runelite.api.Skill;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.AnimationChanged;
+import net.runelite.api.ChatMessageType;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
@@ -50,6 +52,8 @@ import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.callback.ClientThread;
+import net.runelite.client.chat.ChatMessageManager;
+import net.runelite.client.chat.QueuedMessage;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
@@ -61,6 +65,7 @@ import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.util.ColorUtil;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.http.api.item.ItemPrice;
 
@@ -138,6 +143,9 @@ public class ColosseumTrackerPlugin extends Plugin
 
 	@Inject
 	private Client client;
+	@Inject
+	private ChatMessageManager chatMessageManager;
+
 	@Inject
 	private ClientToolbar clientToolbar;
 	@Inject
@@ -294,11 +302,27 @@ public class ColosseumTrackerPlugin extends Plugin
 			run.getSupplyGp(), run.getSupplies());
 		log.debug("run finished: {} on wave {}, {}s, {} gp loot, {} fee", run.getOutcome(), run.lastWaveNumber(),
 			run.durationSeconds(), run.getLootValue(), run.getDeathFee());
+		String line = null;
 		synchronized (runs)
 		{
+			if (config.chatSummary())
+			{
+				line = Summary.line(run, Accounts.of(new ArrayList<>(runs), account, state.getOwner()));
+			}
 			runs.add(run);
 		}
+		if (line != null)
+		{
+			chatMessageManager.queue(QueuedMessage.builder().type(ChatMessageType.CONSOLE).runeLiteFormattedMessage(ColorUtil.wrapWithColorTag(line, Color.YELLOW)).build());
+		}
 		changed();
+		TrackerPanel shown = panel;
+		if (shown != null && run.getOutcome() == Run.Outcome.DIED)
+		{
+			// the death you will want to look at is already open, with its Replay button
+			long started = run.getStarted();
+			SwingUtilities.invokeLater(() -> shown.open(started));
+		}
 	}
 
 	/** Saves the recording of a wave that has ended, if there is one not yet saved. */
@@ -1061,19 +1085,9 @@ public class ColosseumTrackerPlugin extends Plugin
 		}
 	}
 
-	/** A small laurel-coloured shield, drawn here so the plugin ships no image files. */
+	/** The gold sun on the side bar button. */
 	private static BufferedImage icon()
 	{
-		BufferedImage image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-		for (int y = 1; y < 15; y++)
-		{
-			int half = y < 8 ? 6 : 6 - (y - 7);
-			for (int x = 8 - Math.max(half, 0); x < 8 + Math.max(half, 0); x++)
-			{
-				boolean stripe = x == 7 || x == 8 || y == 4;
-				image.setRGB(x, y, stripe ? 0xFFF2E6B8 : 0xFFC9A227);
-			}
-		}
-		return image;
+		return ImageUtil.loadImageResource(ColosseumTrackerPlugin.class, "icon.png");
 	}
 }

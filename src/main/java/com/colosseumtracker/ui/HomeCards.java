@@ -1,5 +1,6 @@
 package com.colosseumtracker.ui;
 
+import com.colosseumtracker.Advice;
 import com.colosseumtracker.Advisor;
 import com.colosseumtracker.Dps;
 import com.colosseumtracker.Extras;
@@ -33,6 +34,19 @@ class HomeCards
 	private static void step(JPanel content, boolean done, String text)
 	{
 		content.add(TrackerPanel.line(text, done ? "done" : "to do", done ? TrackerPanel.KILL : Ui.MUTED));
+	}
+
+	/** The weakest spot in your finished runs, with the rest on the Deaths tab; nothing until there are enough runs. */
+	static void workOn(JPanel content, List<Run> runs)
+	{
+		List<Advice.Insight> advice = Advice.of(runs);
+		if (advice.isEmpty())
+		{
+			return;
+		}
+		Advice.Insight top = advice.get(0);
+		content.add(Ui.title("Work on", "The weakest spot in your finished runs. More on the Deaths tab."));
+		content.add(Ui.stat(top.getTitle(), top.getValue(), top.isBad() ? TrackerPanel.DEATH : TrackerPanel.KILL, top.getDetail()));
 	}
 
 	/** The goal you set, or else the best value upgrade for your gear. */

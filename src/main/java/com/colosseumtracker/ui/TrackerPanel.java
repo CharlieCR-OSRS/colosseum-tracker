@@ -5,6 +5,7 @@ import com.colosseumtracker.Advisor;
 import com.colosseumtracker.Extras;
 import com.colosseumtracker.Modifiers;
 import com.colosseumtracker.Money;
+import com.colosseumtracker.Sessions;
 import com.colosseumtracker.LosTool;
 import net.runelite.client.util.LinkBrowser;
 import com.colosseumtracker.Charges;
@@ -69,6 +70,8 @@ public class TrackerPanel extends PluginPanel
 
 	private final JPanel content = new JPanel();
 	private long expanded = -1;
+	/** The card of the open run in the list, if it is showing. */
+	private JPanel opened;
 	private List<Run> runs;
 	private int shown;
 	private boolean readable = true;
@@ -287,6 +290,22 @@ public class TrackerPanel extends PluginPanel
 		rebuild();
 	}
 
+	/** Opens the detail of the run that started at this time, whatever is open now; its Replay button is then at hand. */
+	public void open(long started)
+	{
+		expanded = started;
+		slipsOpen = false;
+		view = View.RUNS; // whichever tab you were on
+		opened = null;
+		rebuild();
+		JPanel card = opened;
+		if (card != null)
+		{
+			// the sidebar keeps its scroll position, so bring the run into view
+			SwingUtilities.invokeLater(() -> card.scrollRectToVisible(new java.awt.Rectangle(0, 0, card.getWidth(), card.getHeight())));
+		}
+	}
+
 	/** Opens or closes the detail of the run that started at this time. */
 	public void toggle(long started)
 	{
@@ -333,6 +352,22 @@ public class TrackerPanel extends PluginPanel
 		Ui.group(content);
 		content.revalidate();
 		content.repaint();
+	}
+
+	/** One line about the latest play session: running now if the last run ended less than an hour ago. */
+	private void showSession()
+	{
+		Sessions.Session session = Sessions.latest(runs);
+		if (session == null)
+		{
+			return;
+		}
+		boolean now = System.currentTimeMillis() - session.ended <= Sessions.GAP_MS;
+		String title = now ? "This session" : "Last session  ·  " + DAY.format(Instant.ofEpochMilli(session.started).atZone(ZoneId.systemDefault()));
+		String counts = session.runs + " run" + (session.runs == 1 ? "" : "s") + ", " + session.kills + " kill"
+			+ (session.kills == 1 ? "" : "s") + ", " + session.deaths + " death" + (session.deaths == 1 ? "" : "s");
+		content.add(Ui.line(title, hours(session.durationMs() / 1000.0), Color.WHITE));
+		content.add(Ui.line(counts, (session.profit > 0 ? "+" : "") + gp(session.profit), session.profit > 0 ? KILL : session.profit < 0 ? DEATH : Color.WHITE));
 	}
 
 	private void showRuns(Stats stats)
@@ -387,11 +422,13 @@ public class TrackerPanel extends PluginPanel
 			Ui.tile(best > 0 ? clock(best).replaceAll("\\.\\d$", "") : "-", "Best", KILL),
 			Ui.tip(Ui.tile(gp(stats.profitPerHour()).replaceAll("\\.(\\d)\\d", ".$1"), "Per hour", GOLD),
 				hours(stats.seconds) + " inside the Colosseum")));
+		showSession();
 		HomeCards.checklist(content, runs, state);
 		if (options.isNextUpgrade())
 		{
 			HomeCards.nextUpgrade(content, gearModel, stats);
 		}
+		HomeCards.workOn(content, runs);
 
 		boolean filtered = !result.equals(ANY_RESULT) || !wave.equals(ANY_WAVE) || !modifier.equals(ANY_MODIFIER);
 		JPanel heading = Ui.subtitle("Runs");
@@ -437,6 +474,10 @@ public class TrackerPanel extends PluginPanel
 		wrap.setOpaque(false);
 		wrap.setBorder(BorderFactory.createEmptyBorder(0, 0, 4, 0));
 		wrap.add(card);
+		if (run.getStarted() == expanded)
+		{
+			opened = wrap;
+		}
 		return wrap;
 	}
 

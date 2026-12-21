@@ -1,5 +1,7 @@
 # Colosseum Tracker
 
+![Colosseum Tracker](https://raw.githubusercontent.com/CharlieCR-OSRS/colosseum-tracker/main/docs/banner.png)
+
 A RuneLite side panel that keeps a log of your Fortis Colosseum runs: how each wave went, what you took in, what you
 got out, and where your runs tend to end. It also helps you decide what to buy next.
 
@@ -15,6 +17,10 @@ It needs no other plugin: it reads the reward chest, records the waves and count
 3. Do a run.
 
 The main tab shows a short checklist until all three are done. From then on, everything is kept for you.
+
+The main tab also shows your current or last play session (runs, kills, deaths and profit; a break of more than an hour
+starts a new session) and the one thing worth working on first. After a death, that run opens by itself so its replay
+is one click away.
 
 ## What it shows
 
@@ -67,6 +73,7 @@ venator bow, eye of Ayak, amulet of blood fury and toxic blowpipe.
 | Record every wave | Records waves tick by tick so they can be replayed |
 | Recordings limit (MB) | The most disk space recordings may take |
 | Attacker names | After a death, shows which enemy probably dealt each of the last hits |
+| Chat line after a run | Prints a one-line summary in your chat box when a run ends: outcome, time, profit and any new personal bests |
 
 ## Good to know
 - The death review matches each of the last hits with enemy attacks made just before it, and labels it "likely X",
@@ -75,12 +82,9 @@ venator bow, eye of Ayak, amulet of blood fury and toxic blowpipe.
   bolt effects are not counted, and weapons the damage model does not know are not scored.
 - A death fee is estimated until the game reports what was paid, from the bank or Death's Coffer.
 - Each account sees only its own runs.
+- Your history is kept in the plugin's own data folder, so it survives updates. A copy of your run list is saved once a
+  day and the last 7 copies are kept, in the `backups` folder next to it.
 - Waves are only recorded inside the Colosseum arena.
 
-## Building
-Java 11. `./gradlew build` builds the plugin and runs the tests, and `./gradlew run` starts a development client with it.
-Your history is kept in the plugin's own data folder.
-
 ## Credits and license
-The list of player attack animations comes from the Blert plugin (MIT); see [THIRD_PARTY.md](THIRD_PARTY.md).
-Released under the BSD 2-Clause license; see [LICENSE](LICENSE).
+Released under the BSD 2-Clause license; see [LICENSE](LICENSE). Third-party notices are in [THIRD_PARTY.md](THIRD_PARTY.md).
